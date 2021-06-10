@@ -1,23 +1,24 @@
-### Developing a custom mod / plugin
-_Note: The terms mod, plugin and assembly are used interchangeably - in the context of this project they mean the same thing._
+# Technical aspects
+This page explains the technical aspects of the project.
 
-TODO :)
 
-### Procedure
+## I don't like mod-loaders, they are insecure!
+The injection-process is realized by using the [DoorStop](https://github.com/NeighTools/UnityDoorstop)-Library of NeighTools: https://github.com/NeighTools/UnityDoorstop.
+
+You should get a copy of the loader only from trusted sources like github or nexusmods - they scan every archive for viruses, etc. 
+
+If you're skeptical you can always compile your own version from the source-code of the [DoorStop](https://github.com/NeighTools/UnityDoorstop)-Library, take look at the [Building-Section](https://github.com/NeighTools/UnityDoorstop#building) when you're interested in this topic.
+
+
+## How does it work?
 The following procedure is executed when using the mod-loader:
-- winhttp.dll is used to inject code during runtime into the unity process
-- doorstop_config.ini is a key-value file which controls the initialization of the injection process
-- winhttp.dll then launches the code defined in Launcher.cs which contains a Main-Method
+- The user (you) starts Going Medieval (by clicking the Going Medieval.exe, launching it from Steam, etc.)
+- Going Medieval initializes the Unity runtime [for more information checkout the DoorStop-Wiki](https://github.com/NeighTools/UnityDoorstop/wiki) ...
+- ... by loading the winhttp.dll - this file is used for the actual injection 
+- The winhttp.dll file loads my mod - API-,  -manager, etc.
+- Voila you can use mods!
 
-### Used libraries
-The following libraries are referenced when compiling the mod loader and the contained mods:
-- 0Harmony
-- Assembly-CSharp
-- System
-- System.Core
-- UnityEngine
-- UnityEngine.CoreModule
-- UnityEngine.IMGUIModule
-- UnityEngine.InputLegacyModule
-- UnityEngine.InputModule
-- UnityEngine.UIModule
+### Why is the file named winhttp.dll? Is it using HTTP for sending my credentials to somewhere?
+No the name is choosen because the Unity-Engine, which is used for Going Medieval, looks for a file called "winhttp.dll" and, if it exists, loads it when starting an application (Going Medieval) - then it launches executes the flow executed before (How does it work)
+
+
