@@ -1,4 +1,3 @@
-# Loader Development
 If you're interested in expanding the loader and developing features on your own, read the following explanation, its pretty simple.
 
 1. Clone the repository via `git clone https://github.com/benjaminfoo/GoingMedievalModLauncher.git`
