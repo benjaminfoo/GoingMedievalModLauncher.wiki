@@ -1,4 +1,4 @@
-TODO
+TODO 🐱‍🐉!
 
 ## Used libraries
 The following libraries are referenced when compiling the mod loader and the contained mods:
